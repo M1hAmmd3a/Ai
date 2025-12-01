@@ -286,12 +286,15 @@
             display: flex;
             gap: 15px;
             overflow-x: auto;
+            overflow-y: hidden;
             scrollbar-width: thin;
             scrollbar-color: var(--neon-blue) rgba(255, 255, 255, 0.1);
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
         }
 
         .categories-scroll::-webkit-scrollbar {
-            height: 8px;
+            height: 6px;
         }
 
         .categories-scroll::-webkit-scrollbar-track {
@@ -302,6 +305,10 @@
         .categories-scroll::-webkit-scrollbar-thumb {
             background: var(--accent-gradient);
             border-radius: 10px;
+        }
+
+        .categories-scroll::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #00d4ff 0%, #b537f2 100%);
         }
 
         .category-btn {
@@ -321,6 +328,7 @@
             box-shadow: var(--shadow-sm);
             position: relative;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .category-btn::before {
@@ -867,6 +875,43 @@
 
             .categories-nav {
                 top: 150px;
+                padding: 15px 0;
+                position: sticky;
+            }
+
+            .categories-scroll {
+                padding: 0 15px;
+                gap: 10px;
+                /* إضافة مؤشر بصري للتمرير */
+                position: relative;
+            }
+
+            .categories-scroll::after {
+                content: '→';
+                position: sticky;
+                left: calc(100% - 40px);
+                background: linear-gradient(90deg, transparent, rgba(26, 26, 26, 0.98));
+                color: var(--neon-blue);
+                padding: 0 15px;
+                font-size: 1.5em;
+                display: flex;
+                align-items: center;
+                pointer-events: none;
+                animation: pulse-glow 2s infinite;
+            }
+
+            body[dir="ltr"] .categories-scroll::after {
+                content: '←';
+                left: auto;
+                right: calc(100% - 40px);
+                background: linear-gradient(270deg, transparent, rgba(26, 26, 26, 0.98));
+            }
+
+            .category-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+                gap: 8px;
+                min-width: fit-content;
             }
 
             .ad-hero-banner {
